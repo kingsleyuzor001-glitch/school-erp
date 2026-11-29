@@ -11,12 +11,14 @@ export async function updateBranding(fields: {
   logoUrl?: string; address?: string; phone?: string; website?: string; motto?: string;
   brandPrimaryColor?: string; brandSecondaryColor?: string;
   principalSignatureUrl?: string; officialStampUrl?: string;
+  showClassPosition?: boolean;
 }) {
   return supabase.rpc("update_school_branding", {
     p_logo_url: fields.logoUrl ?? null, p_address: fields.address ?? null, p_phone: fields.phone ?? null,
     p_website: fields.website ?? null, p_motto: fields.motto ?? null,
     p_brand_primary_color: fields.brandPrimaryColor ?? null, p_brand_secondary_color: fields.brandSecondaryColor ?? null,
-    p_principal_signature_url: fields.principalSignatureUrl ?? null, p_official_stamp_url: fields.officialStampUrl ?? null
+    p_principal_signature_url: fields.principalSignatureUrl ?? null, p_official_stamp_url: fields.officialStampUrl ?? null,
+    p_show_class_position: fields.showClassPosition ?? null
   });
 }
 

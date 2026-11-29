@@ -8,7 +8,10 @@ import type { School } from "../../services/schools";
 export default function BrandingPage() {
   const { profile } = useAuth();
   const [school, setSchool] = useState<School | null>(null);
-  const [form, setForm] = useState({ address: "", phone: "", website: "", motto: "", brandPrimaryColor: "#0f766e", brandSecondaryColor: "#f59e0b" });
+  const [form, setForm] = useState({
+    address: "", phone: "", website: "", motto: "", brandPrimaryColor: "#0f766e", brandSecondaryColor: "#f59e0b",
+    showClassPosition: true
+  });
   const [uploading, setUploading] = useState<BrandingAssetKind | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -20,7 +23,8 @@ export default function BrandingPage() {
     if (s) setForm({
       address: s.address ?? "", phone: s.phone ?? "", website: s.website ?? "",
       motto: s.motto ?? "", brandPrimaryColor: s.brand_primary_color ?? "#0f766e",
-      brandSecondaryColor: s.brand_secondary_color ?? "#f59e0b"
+      brandSecondaryColor: s.brand_secondary_color ?? "#f59e0b",
+      showClassPosition: s.show_class_position ?? true
     });
   }
   useEffect(() => { load(); }, [profile?.school_id]);
@@ -87,6 +91,20 @@ export default function BrandingPage() {
                 <input type="color" value={form.brandSecondaryColor} onChange={(e) => setForm({ ...form, brandSecondaryColor: e.target.value })} className="h-8 w-12 rounded border border-slate-300" />
               </label>
             </div>
+
+            <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                checked={form.showClassPosition}
+                onChange={(e) => setForm({ ...form, showClassPosition: e.target.checked })}
+                className="h-4 w-4 rounded border-slate-300"
+              />
+              Show class position on report cards
+            </label>
+            <p className="-mt-2 text-xs text-slate-400">
+              Position is always calculated — this only controls whether it's displayed to parents and students.
+            </p>
+
             {message && <p className="text-sm text-slate-500">{message}</p>}
             <Button type="submit" loading={saving}>Save details</Button>
           </form>

@@ -14,6 +14,7 @@ export interface School {
   brand_secondary_color: string | null;
   principal_signature_url: string | null;
   official_stamp_url: string | null;
+  show_class_position: boolean;
   status: "pending" | "active" | "suspended" | "expired";
   created_at: string;
   approved_at: string | null;
